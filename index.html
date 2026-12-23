@@ -1,1 +1,65 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a56">
+<title>آکادمی علوم نهم | مهلا موسوی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>آکادمی علوم نهم<small>یادگیری، کشف، پیشرفت</small></span></a>
+  <nav id="nav">
+    <a href="#chapters">فصل‌ها</a><a href="#lab">آزمایشگاه</a><a href="#quiz">آزمون‌ها</a><a href="#games">بازی‌ها</a><a href="#notes">جزوه</a>
+  </nav>
+  <div class="top-actions"><button id="themeBtn" class="icon-btn" title="تغییر حالت">☾</button><button class="menu-btn" id="menuBtn">☰</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">پلتفرم هوشمند یادگیری علوم</span>
+    <h1>جهان را <em>کشف کن</em>؛<br>علوم را زندگی کن.</h1>
+    <p>با درس‌نامه‌های ساده، آزمایش‌های تعاملی و آزمون‌های هوشمند، علوم نهم را عمیق‌تر یاد بگیر.</p>
+    <div class="hero-actions"><a class="btn primary" href="#chapters">شروع یادگیری <b>←</b></a><a class="btn ghost" href="#quiz">رفتن به آزمون‌ها</a></div>
+    <div class="hero-stats"><div><strong id="statDone">۰</strong><span>فصل مطالعه‌شده</span></div><div><strong id="statTests">۰</strong><span>آزمون انجام‌شده</span></div><div><strong id="statPoints">۰</strong><span>امتیاز کسب‌شده</span></div></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet">⚛</div><div class="float-card card-a">🧬 <span>زیست‌شناسی</span></div><div class="float-card card-b">🪐 <span>کیهان</span></div><div class="float-card card-c">⚗️ <span>آزمایشگاه</span></div></div>
+</section>
+<section class="section" id="chapters">
+ <div class="section-head"><div><span class="eyebrow">مسیر یادگیری</span><h2>۱۵ فصل علوم نهم</h2><p>فصل موردنظرت را انتخاب کن و قدم‌به‌قدم پیش برو.</p></div><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="جست‌وجو در فصل‌ها و مطالب..."></div></div>
+ <div class="progress-panel"><div><b>پیشرفت کلی تو</b><span id="progressLabel">۰٪ تکمیل شده</span></div><div class="progress-track"><i id="progressBar"></i></div></div>
+ <div class="chapter-grid" id="chapterGrid"></div>
+</section>
+<section class="section alt" id="lessonArea" hidden><div class="lesson-top"><button class="btn ghost" id="backChapters">← بازگشت به فصل‌ها</button><span class="eyebrow" id="lessonNumber"></span></div><h2 id="lessonTitle"></h2><div class="lesson-layout"><article class="lesson-content" id="lessonContent"></article><aside class="lesson-aside"><div class="mini-card"><h3>چک‌لیست یادگیری</h3><p>پس از مطالعه، فصل را تکمیل‌شده علامت بزن.</p><button class="btn primary full" id="markDone">✓ مطالعه کردم</button></div><div class="mini-card"><h3>مرور سریع</h3><button class="btn ghost full" id="toQuiz">آزمون این فصل ←</button></div></aside></div></section>
+<section class="section" id="lab"><div class="section-head"><div><span class="eyebrow">یادگیری با تجربه</span><h2>آزمایشگاه مجازی</h2><p>آزمایش را انتخاب کن، متغیرها را تغییر بده و نتیجه را ببین.</p></div></div>
+ <div class="lab-grid">
+  <div class="lab-card"><div class="lab-icon">🧪</div><h3>شناخت اسید و باز</h3><p>با تغییر نوع محلول، رنگ شناساگر فرضی را مشاهده کن.</p><label>نوع محلول<select id="solution"><option value="neutral">آب خالص (خنثی)</option><option value="acid">محلول اسیدی</option><option value="base">محلول بازی</option></select></label><div class="beaker"><div id="liquid"></div></div><div class="result" id="solutionResult">رنگ شناساگر: سبز — محلول خنثی</div></div>
+  <div class="lab-card"><div class="lab-icon">⚖️</div><h3>اثر نیرو بر حرکت</h3><p>نیروی واردشده را تغییر بده و اثر آن را بر شتاب بررسی کن.</p><label>نیرو: <b id="forceVal">۵</b> نیوتون<input id="force" type="range" min="0" max="20" value="5"></label><div class="track"><div id="cart">▰</div></div><div class="result" id="forceResult">با افزایش نیرو، شتاب جسم بیشتر می‌شود (با جرم ثابت).</div></div>
+  <div class="lab-card"><div class="lab-icon">🌱</div><h3>شرایط رشد گیاه</h3><p>نور را تغییر بده و وضعیت فرضی رشد گیاه را بررسی کن.</p><label>شدت نور: <b id="lightVal">۵۰</b>٪<input id="light" type="range" min="0" max="100" value="50"></label><div class="plant">🌱</div><div class="result" id="lightResult">نور متوسط؛ شرایط مناسبی برای رشد فراهم است.</div></div>
+ </div>
+ <p class="notice">این شبیه‌سازی‌ها آموزشی و ساده‌شده‌اند و جایگزین انجام آزمایش واقعی با رعایت دستور معلم و اصول ایمنی نیستند.</p>
+</section>
+<section class="section alt" id="quiz"><div class="section-head"><div><span class="eyebrow">خودت را بسنج</span><h2>مرکز آزمون</h2><p>آزمون فصل‌به‌فصل یا آزمون جامع را شروع کن.</p></div></div>
+ <div class="quiz-launch"><div><span class="big-icon">✎</span><h3>آزمون چهارگزینه‌ای</h3><p>۱۰ پرسش از فصل انتخابی، همراه با تصحیح و توضیح پاسخ‌ها.</p><label>انتخاب فصل<select id="quizChapter"></select></label><button class="btn primary" id="startQuiz">شروع آزمون فصل</button></div><div><span class="big-icon">🏆</span><h3>آزمون جامع</h3><p>ترکیبی از پرسش‌های فصل‌های مختلف علوم نهم.</p><button class="btn dark" id="startMixed">شروع آزمون جامع</button></div></div>
+ <div id="quizBox" class="quiz-box" hidden></div>
+</section>
+<section class="section" id="games"><div class="section-head"><div><span class="eyebrow">یادگیری سرگرم‌کننده</span><h2>بازی‌های علمی</h2><p>با بازی و چالش، دانسته‌هایت را تقویت کن.</p></div></div>
+ <div class="game-grid">
+  <div class="game-card"><span>🧠</span><h3>حدس واژه علمی</h3><p id="wordHint">راهنما: ذره‌ای با بار منفی</p><div class="game-row"><input id="wordGuess" placeholder="پاسخ را بنویس"><button class="btn primary" id="guessBtn">بررسی</button></div><small id="wordFeedback"></small></div>
+  <div class="game-card"><span>✓ / ✕</span><h3>درست یا نادرست</h3><p id="tfQuestion">همه فلزها در دمای اتاق جامد هستند.</p><div class="game-row"><button class="btn primary" id="trueBtn">درست</button><button class="btn ghost" id="falseBtn">نادرست</button></div><small id="tfFeedback"></small></div>
+  <div class="game-card"><span>🃏</span><h3>کارت حافظه</h3><p id="memoryCard">برای دیدن تعریف، دکمه را بزن.</p><button class="btn primary" id="flipCard">نمایش کارت بعدی</button></div>
+  <div class="game-card"><span>⚡</span><h3>چالش سرعتی</h3><p id="speedQuestion">واحد اندازه‌گیری نیرو چیست؟</p><div class="game-row"><button class="btn ghost speedOpt">ژول</button><button class="btn ghost speedOpt">نیوتون</button><button class="btn ghost speedOpt">پاسکال</button></div><small id="speedFeedback"></small></div>
+ </div>
+</section>
+<section class="section alt" id="notes"><div class="section-head"><div><span class="eyebrow">همیشه همراهت</span><h2>جزوه و جعبه‌ابزار</h2><p>مرور سریع مفاهیم و فرمول‌های پرکاربرد.</p></div></div>
+ <div class="notes-grid"><div class="note-card"><h3>فرمول‌های مهم</h3><div class="formula"><b>تندی متوسط</b><code>تندی = مسافت ÷ زمان</code></div><div class="formula"><b>چگالی</b><code>چگالی = جرم ÷ حجم</code></div><div class="formula"><b>فشار</b><code>فشار = نیرو ÷ مساحت</code></div><div class="formula"><b>وزن</b><code>وزن = جرم × شتاب گرانش</code></div></div>
+ <div class="note-card"><h3>جدول عناصر منتخب</h3><div class="table-wrap"><table><thead><tr><th>نام</th><th>نماد</th><th>عدد اتمی</th></tr></thead><tbody><tr><td>هیدروژن</td><td>H</td><td>۱</td></tr><tr><td>کربن</td><td>C</td><td>۶</td></tr><tr><td>اکسیژن</td><td>O</td><td>۸</td></tr><tr><td>سدیم</td><td>Na</td><td>۱۱</td></tr><tr><td>آهن</td><td>Fe</td><td>۲۶</td></tr><tr><td>مس</td><td>Cu</td><td>۲۹</td></tr></tbody></table></div></div>
+ <div class="note-card"><h3>ماشین‌حساب علمی ساده</h3><input id="calcInput" class="calc-input" placeholder="مثلاً 12*(3+2)"><div class="calc-buttons"><button data-v="7">۷</button><button data-v="8">۸</button><button data-v="9">۹</button><button data-v="/">÷</button><button data-v="4">۴</button><button data-v="5">۵</button><button data-v="6">۶</button><button data-v="*">×</button><button data-v="1">۱</button><button data-v="2">۲</button><button data-v="3">۳</button><button data-v="-">−</button><button data-v="0">۰</button><button data-v=".">.</button><button data-v="(">(</button><button data-v="+">+</button><button id="clearCalc">پاک</button><button id="solveCalc" class="solve">=</button></div><small id="calcResult"></small></div></div>
+</section>
+<section class="section profile"><div><span class="eyebrow">مسیر پیشرفت</span><h2>داشبورد دانش‌آموز</h2><p>اطلاعات این بخش روی همین دستگاه ذخیره می‌شود.</p></div><div class="profile-stats"><div><strong id="pDone">۰</strong><span>فصل کامل‌شده</span></div><div><strong id="pTests">۰</strong><span>آزمون</span></div><div><strong id="pPoints">۰</strong><span>امتیاز</span></div><div><strong id="pBadges">۰</strong><span>نشان</span></div></div><div class="badges" id="badges"></div></section>
+</main>
+<footer><div class="footer-brand">✦ آکادمی علوم نهم</div><p>طراحی و توسعه: مهلا موسوی</p><small>علم، آغاز شگفتی‌هاست.</small><span class="copyright">© آکادمی علوم نهم</span></footer>
+<script src="app.js"></script>
+</body></html>
